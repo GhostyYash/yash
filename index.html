@@ -268,18 +268,36 @@ section {
   opacity: 0.5;
 }
 
-.yt-wrapper {
+.yt-modal {
   display: none;
-  margin-top: 0.8rem;
-  border-radius: 12px;
-  overflow: hidden;
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(0,0,0,0.85);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
 }
-.yt-wrapper.active { display: block; }
-.yt-wrapper iframe {
+.yt-modal.active { display: flex; }
+.yt-modal iframe {
   width: 100%;
-  height: 200px;
+  max-width: 560px;
+  height: 315px;
   border: none;
-  border-radius: 12px;
+  border-radius: 16px;
+}
+.yt-modal-close {
+  color: white;
+  font-size: 0.9rem;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  font-family: Jost, sans-serif;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 50px;
+  padding: 0.5rem 1.5rem;
 }
 
 .wish-section { text-align: center; padding-bottom: 8rem; }
@@ -495,45 +513,30 @@ footer { text-align: center; padding: 2rem; font-size: 0.75rem; color: var(--tex
   <h2 class="section-title">A playlist, curated with love</h2>
   <div class="playlist-card">
     <ul class="track-list" id="trackList">
-      <li class="track-item" style="flex-direction:column;align-items:flex-start;gap:0.5rem;">
-        <div style="display:flex;align-items:center;gap:1rem;width:100%;">
-          <span class="track-num">01</span>
-          <div class="track-info"><div class="track-name">Bairan</div><div class="track-artist">Banjaare</div></div>
-          <button class="play-btn" onclick="toggleYT(this,'oafxkMv4xnc')">&#9654;</button>
-        </div>
-        <div class="yt-wrapper" style="width:100%;"><iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <li class="track-item" style="display:flex;align-items:center;gap:1rem;">
+        <span class="track-num">01</span>
+        <div class="track-info"><div class="track-name">Bairan</div><div class="track-artist">Banjaare</div></div>
+        <button class="play-btn" onclick="openYT('oafxkMv4xnc')">&#9654;</button>
       </li>
-      <li class="track-item" style="flex-direction:column;align-items:flex-start;gap:0.5rem;">
-        <div style="display:flex;align-items:center;gap:1rem;width:100%;">
-          <span class="track-num">02</span>
-          <div class="track-info"><div class="track-name">Line Without a Hook</div><div class="track-artist">Ricky Montgomery</div></div>
-          <button class="play-btn" onclick="toggleYT(this,'vfnAYipqj1k')">&#9654;</button>
-        </div>
-        <div class="yt-wrapper" style="width:100%;"><iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <li class="track-item" style="display:flex;align-items:center;gap:1rem;">
+        <span class="track-num">02</span>
+        <div class="track-info"><div class="track-name">Line Without a Hook</div><div class="track-artist">Ricky Montgomery</div></div>
+        <button class="play-btn" onclick="openYT('vfnAYipqj1k')">&#9654;</button>
       </li>
-      <li class="track-item" style="flex-direction:column;align-items:flex-start;gap:0.5rem;">
-        <div style="display:flex;align-items:center;gap:1rem;width:100%;">
-          <span class="track-num">03</span>
-          <div class="track-info"><div class="track-name">Iss Tarah</div><div class="track-artist">Chaar Diwaari ft. Sonu Nigam</div></div>
-          <button class="play-btn" onclick="toggleYT(this,'s4fYA_wkta8')">&#9654;</button>
-        </div>
-        <div class="yt-wrapper" style="width:100%;"><iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <li class="track-item" style="display:flex;align-items:center;gap:1rem;">
+        <span class="track-num">03</span>
+        <div class="track-info"><div class="track-name">Iss Tarah</div><div class="track-artist">Chaar Diwaari ft. Sonu Nigam</div></div>
+        <button class="play-btn" onclick="openYT('s4fYA_wkta8')">&#9654;</button>
       </li>
-      <li class="track-item" style="flex-direction:column;align-items:flex-start;gap:0.5rem;">
-        <div style="display:flex;align-items:center;gap:1rem;width:100%;">
-          <span class="track-num">04</span>
-          <div class="track-info"><div class="track-name">Prem Ki Leela</div><div class="track-artist">Shreya Ghoshal</div></div>
-          <button class="play-btn" onclick="toggleYT(this,'lAsJ_rCgbZE')">&#9654;</button>
-        </div>
-        <div class="yt-wrapper" style="width:100%;"><iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <li class="track-item" style="display:flex;align-items:center;gap:1rem;">
+        <span class="track-num">04</span>
+        <div class="track-info"><div class="track-name">Prem Ki Leela</div><div class="track-artist">Shreya Ghoshal</div></div>
+        <button class="play-btn" onclick="openYT('lAsJ_rCgbZE')">&#9654;</button>
       </li>
-      <li class="track-item" style="flex-direction:column;align-items:flex-start;gap:0.5rem;">
-        <div style="display:flex;align-items:center;gap:1rem;width:100%;">
-          <span class="track-num">05</span>
-          <div class="track-info"><div class="track-name">Shyam Ke Rang Rangayi</div><div class="track-artist">Unreleased</div></div>
-          <button class="play-btn" onclick="toggleYT(this,'whIQRqrkTM0')">&#9654;</button>
-        </div>
-        <div class="yt-wrapper" style="width:100%;"><iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <li class="track-item" style="display:flex;align-items:center;gap:1rem;">
+        <span class="track-num">05</span>
+        <div class="track-info"><div class="track-name">Shyam Ke Rang Rangayi</div><div class="track-artist">Unreleased</div></div>
+        <button class="play-btn" onclick="openYT('whIQRqrkTM0')">&#9654;</button>
       </li>
     </ul>
     <button class="add-track-btn" onclick="addTrack()">+ Add a song</button>
@@ -590,23 +593,15 @@ fileInput.addEventListener('change', () => {
   fileInput.value = '';
 });
 
-function toggleYT(btn, videoId) {
-  const li = btn.closest('li');
-  const wrapper = li.querySelector('.yt-wrapper');
-  const iframe = wrapper.querySelector('iframe');
-  const isActive = wrapper.classList.contains('active');
-
-  document.querySelectorAll('.yt-wrapper.active').forEach(w => {
-    w.classList.remove('active');
-    w.querySelector('iframe').src = '';
-  });
-  document.querySelectorAll('.play-btn:not(.no-link)').forEach(b => b.textContent = '\u25b6');
-
-  if (!isActive) {
-    wrapper.classList.add('active');
-    iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0&modestbranding=1';
-    btn.textContent = '\u23f8';
-  }
+function openYT(videoId) {
+  const modal = document.getElementById('ytModal');
+  const frame = document.getElementById('ytFrame');
+  frame.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0';
+  modal.classList.add('active');
+}
+function closeYT() {
+  document.getElementById('ytFrame').src = '';
+  document.getElementById('ytModal').classList.remove('active');
 }
 
 function addTrack() {
@@ -634,7 +629,7 @@ function sendWish() {
   status.textContent = 'Sending your wish to the stars...✨';
   status.style.opacity = '1';
 
-  emailjs.send('service_kq8q056', 'template_u4w7buv', { wish: wish })
+  emailjs.send('service_kq8q056', 'template_u4w7buv', { message: wish, name: 'Shravani', time: new Date().toLocaleString() })
     .then(() => {
       status.textContent = 'Your wish has been sent into the universe 🌙🌸';
       document.getElementById('wishInput').value = '';
@@ -666,5 +661,11 @@ function burst() {
 <script>
   emailjs.init('yMNN8dYBTUgvKYuwV');
 </script>
+
+<!-- YouTube Modal Player -->
+<div class="yt-modal" id="ytModal">
+  <iframe id="ytFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <button class="yt-modal-close" onclick="closeYT()">✕ Close</button>
+</div>
 </body>
 </html>
