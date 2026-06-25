@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Shravani 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --blush: #f9d6e3;
+  --blush-mid: #f2b8cf;
+  --blush-deep: #d4789a;
+  --lavender: #e8daf5;
+  --lavender-mid: #c9b2e8;
+  --lavender-deep: #9b72cc;
+  --soft-white: #fdf8fc;
+  --text-dark: #3a2642;
+  --text-mid: #6b4a7e;
+  --text-soft: #9c7aad;
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--soft-white);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+.petal-field {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.petal {
+  position: absolute;
+  border-radius: 50% 0 50% 0;
+  opacity: 0.45;
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  0%   { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.45; }
+  90%  { opacity: 0.35; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 2rem;
+  background: linear-gradient(160deg, #fce9f1 0%, #f3ecfb 50%, #ede4fa 100%);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 20%, rgba(242,184,207,0.35) 0%, transparent 60%),
+              radial-gradient(ellipse at 75% 80%, rgba(201,178,232,0.3) 0%, transparent 55%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--lavender-deep);
+  margin-bottom: 1.5rem;
+}
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(3.5rem, 10vw, 6rem);
+  color: var(--text-dark);
+  line-height: 1.05;
+  margin-bottom: 0.3rem;
+  letter-spacing: -0.01em;
+}
+.hero-name em {
+  font-style: italic;
+  color: var(--blush-deep);
+}
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--text-mid);
+  margin-top: 1rem;
+  margin-bottom: 2.5rem;
+}
+.hero-divider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--blush-deep), var(--lavender-deep), transparent);
+  margin: 0 auto 2.5rem;
+}
+.scroll-hint {
+  margin-top: 3rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  animation: bobble 2.4s ease-in-out infinite;
+}
+@keyframes bobble {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50%       { transform: translateY(6px); opacity: 0.9; }
+}
+
+section {
+  position: relative;
+  z-index: 1;
+  padding: 6rem 2rem;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.section-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--lavender-deep);
+  margin-bottom: 1.2rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 2.4rem;
+  color: var(--text-dark);
+  margin-bottom: 2rem;
+  line-height: 1.2;
+}
+
+.letter-card {
+  background: white;
+  border: 1px solid var(--blush-mid);
+  border-radius: 20px;
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.letter-card::before {
+  content: '\275D';
+  font-size: 8rem;
+  color: var(--lavender);
+  position: absolute;
+  top: -1.5rem;
+  left: 1rem;
+  line-height: 1;
+  font-family: 'Cormorant Garamond', serif;
+  pointer-events: none;
+}
+.letter-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  line-height: 1.9;
+  color: var(--text-dark);
+  position: relative;
+  z-index: 1;
+}
+.letter-body p { margin-bottom: 1.2rem; }
+.letter-body p:last-child { margin-bottom: 0; }
+.letter-signature {
+  margin-top: 2rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--blush-deep);
+  text-align: right;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.photo-slot {
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--blush) 0%, var(--lavender) 100%);
+  aspect-ratio: 3/4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  border: 1.5px dashed var(--blush-deep);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+  position: relative;
+}
+.photo-slot:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(155,114,204,0.18); }
+.photo-slot img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+.photo-slot .add-icon { font-size: 2rem; color: var(--blush-deep); opacity: 0.6; }
+.photo-slot .add-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-soft); }
+.photo-slot.has-photo .add-icon,
+.photo-slot.has-photo .add-label { display: none; }
+
+.playlist-card {
+  background: linear-gradient(135deg, #f9d6e8 0%, #ede4fa 100%);
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
+  border: 1px solid var(--blush-mid);
+}
+.track-list { list-style: none; }
+.track-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(212,120,154,0.2);
+}
+.track-item:last-child { border-bottom: none; }
+.track-num { font-size: 0.75rem; color: var(--text-soft); width: 1.5rem; text-align: center; font-weight: 300; }
+.track-info { flex: 1; }
+.track-name { font-weight: 500; font-size: 0.95rem; color: var(--text-dark); margin-bottom: 0.15rem; }
+.track-artist { font-size: 0.78rem; color: var(--text-soft); }
+.track-note { font-size: 0.72rem; font-style: italic; color: var(--lavender-deep); max-width: 160px; text-align: right; line-height: 1.3; }
+.add-track-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 1.5rem;
+  background: white;
+  border: 1.5px solid var(--blush-deep);
+  border-radius: 50px;
+  padding: 0.55rem 1.3rem;
+  font-size: 0.82rem;
+  color: var(--blush-deep);
+  cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: background 0.2s, color 0.2s;
+}
+.add-track-btn:hover { background: var(--blush-deep); color: white; }
+
+.play-btn {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blush-deep), var(--lavender-deep));
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s, opacity 0.2s;
+  font-size: 0.85rem;
+  color: white;
+}
+.play-btn:hover { transform: scale(1.1); opacity: 0.9; }
+.play-btn.no-link {
+  background: var(--lavender);
+  cursor: default;
+  opacity: 0.5;
+}
+
+.yt-wrapper {
+  display: none;
+  margin-top: 0.8rem;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.yt-wrapper.active { display: block; }
+.yt-wrapper iframe {
+  width: 100%;
+  height: 200px;
+  border: none;
+  border-radius: 12px;
+}
+
+.wish-section { text-align: center; padding-bottom: 8rem; }
+.wish-section .section-title { margin-bottom: 0.5rem; }
+.wish-sub { color: var(--text-soft); font-size: 0.95rem; margin-bottom: 2.5rem; }
+.wish-btn {
+  display: inline-block;
+  padding: 1rem 3rem;
+  background: linear-gradient(135deg, var(--blush-deep), var(--lavender-deep));
+  color: white;
+  border-radius: 50px;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.wish-btn:hover { transform: scale(1.04); opacity: 0.92; }
+
+.confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+.confetto {
+  position: absolute;
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  animation: fall 2.2s ease-in forwards;
+}
+@keyframes fall {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--tx), 90vh) rotate(540deg); opacity: 0; }
+}
+
+footer { text-align: center; padding: 2rem; font-size: 0.75rem; color: var(--text-soft); letter-spacing: 0.1em; }
+
+@keyframes shake {
+  0%,100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-6px) rotate(-3deg); }
+  75% { transform: translateX(6px) rotate(3deg); }
+}
+@keyframes bounce {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(-12px) scale(1.1); }
+}
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<div id="pw-screen" style="position:fixed;inset:0;z-index:9999;background:#0a0a1a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;overflow:hidden;">
+
+  <!-- red flash overlay -->
+  <div id="pw-flash" style="position:absolute;inset:0;background:red;opacity:0;pointer-events:none;transition:opacity 0.15s;"></div>
+
+  <!-- PHASE 1: alarm -->
+  <div id="pw-alarm" style="display:flex;flex-direction:column;align-items:center;gap:1rem;position:relative;z-index:1;">
+    <div style="font-size:5rem;" id="alarm-icon">🚨</div>
+    <div style="font-family:Jost,sans-serif;font-size:1.1rem;letter-spacing:0.2em;color:#ff4444;text-transform:uppercase;font-weight:700;">⚠️ INTRUDER ALERT ⚠️</div>
+    <div style="font-family:Jost,sans-serif;font-size:0.8rem;color:#ff8888;letter-spacing:0.1em;">Unauthorised access detected...</div>
+  </div>
+
+  <!-- PHASE 2: cat police -->
+  <div id="pw-police" style="display:none;flex-direction:column;align-items:center;gap:1.2rem;position:relative;z-index:1;">
+    <div style="font-size:5rem;">🐱</div>
+    <div style="font-size:1.4rem;">🚔🚔🚔</div>
+    <div style="background:white;border-radius:18px;padding:1rem 1.5rem;font-family:Jost,sans-serif;font-size:0.95rem;color:#1a1a2e;max-width:280px;position:relative;box-shadow:0 4px 20px rgba(0,0,0,0.4);line-height:1.6;">
+      <span id="pw-speech">🐾 HALT! Meow PD here.<br>State the password or face arrest!</span>
+      <div style="position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:10px solid white;"></div>
+    </div>
+    <div style="display:flex;gap:0.8rem;align-items:center;margin-top:0.4rem;">
+      <input id="pw-input" type="password" placeholder="psst... password?" autocomplete="off"
+        style="font-family:Jost,sans-serif;font-size:0.95rem;border:2px solid #9b72cc;border-radius:50px;padding:0.65rem 1.3rem;outline:none;background:#1a1a2e;color:white;width:200px;text-align:center;letter-spacing:0.1em;"
+        onkeydown="if(event.key==='Enter')pwCheck()"
+      />
+      <button onclick="pwCheck()" style="padding:0.65rem 1.3rem;background:linear-gradient(135deg,#d4789a,#9b72cc);color:white;border:none;border-radius:50px;font-family:Jost,sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;">Go!</button>
+    </div>
+  </div>
+
+  <!-- PHASE 3: arrest -->
+  <div id="pw-arrest" style="display:none;flex-direction:column;align-items:center;gap:1rem;position:relative;z-index:1;">
+    <div style="font-size:4rem;">😾🚔⛓️</div>
+    <div style="font-family:Jost,sans-serif;color:#ff6b6b;font-size:1rem;letter-spacing:0.1em;font-weight:700;">YOU'RE UNDER ARREST!</div>
+    <div style="font-family:Jost,sans-serif;color:#ffaaaa;font-size:0.82rem;">Wrong password. The Meow Police have you. 🐾</div>
+    <button onclick="pwReset()" style="margin-top:0.5rem;padding:0.6rem 1.5rem;background:transparent;border:1.5px solid #9b72cc;color:#c9b2e8;border-radius:50px;font-family:Jost,sans-serif;font-size:0.8rem;cursor:pointer;">okay okay i'll confess 🐾</button>
+  </div>
+
+  <!-- PHASE 4: welcome -->
+  <div id="pw-welcome" style="display:none;flex-direction:column;align-items:center;gap:1rem;position:relative;z-index:1;">
+    <div style="font-size:6rem;">🐱</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:#f9d6e3;font-style:italic;line-height:1.3;">aree Shravani jii aap 🥰</div>
+    <div style="font-family:Jost,sans-serif;color:#c9b2e8;font-size:0.85rem;letter-spacing:0.1em;">Welcome, welcome~ 🌸</div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  // helper to show only one phase
+  function pwShow(id) {
+    ['pw-alarm','pw-police','pw-arrest','pw-welcome'].forEach(function(x) {
+      var el = document.getElementById(x);
+      if (el) el.style.display = (x === id) ? 'flex' : 'none';
+    });
+  }
+
+  // alarm flash + shake
+  var flashEl, flashOn = false, flashTimer, shakeTimer;
+  function startFlash() {
+    flashEl = document.getElementById('pw-flash');
+    var icon = document.getElementById('alarm-icon');
+    flashTimer = setInterval(function() {
+      flashOn = !flashOn;
+      flashEl.style.opacity = flashOn ? '0.2' : '0';
+      if (icon) icon.style.transform = flashOn ? 'scale(1.15) rotate(-5deg)' : 'scale(1) rotate(5deg)';
+    }, 350);
+  }
+  function stopFlash() {
+    clearInterval(flashTimer);
+    if (flashEl) flashEl.style.opacity = '0';
+    var icon = document.getElementById('alarm-icon');
+    if (icon) icon.style.transform = '';
+  }
+
+  // start sequence
+  setTimeout(function() {
+    startFlash();
+    // after 3s switch to police
+    setTimeout(function() {
+      stopFlash();
+      pwShow('pw-police');
+      setTimeout(function() {
+        var inp = document.getElementById('pw-input');
+        if (inp) inp.focus();
+      }, 300);
+    }, 3000);
+  }, 400);
+
+  // check password
+  window.pwCheck = function() {
+    var val = document.getElementById('pw-input').value;
+    if (val.toLowerCase() === 'bhagyashree') {
+      pwShow('pw-welcome');
+      document.getElementById('pw-screen').style.background = 'linear-gradient(160deg,#fce9f1 0%,#f3ecfb 50%,#ede4fa 100%)';
+      setTimeout(function() {
+        var s = document.getElementById('pw-screen');
+        s.style.transition = 'opacity 0.9s';
+        s.style.opacity = '0';
+        setTimeout(function() { s.style.display = 'none'; }, 900);
+      }, 2500);
+    } else {
+      document.getElementById('pw-input').value = '';
+      pwShow('pw-arrest');
+    }
+  };
+
+  window.pwReset = function() {
+    pwShow('pw-police');
+    document.getElementById('pw-speech').innerHTML = '🐾 One more chance, suspect.<br>The password. Now. 😾';
+    setTimeout(function() {
+      var inp = document.getElementById('pw-input');
+      if (inp) inp.focus();
+    }, 100);
+  };
+})();
+</script>
+
+
+<div class="petal-field" id="petalField"></div>
+<div class="confetti-container" id="confetti"></div>
+
+<div class="hero">
+  <p class="hero-eyebrow">A little something, just for you</p>
+  <h1 class="hero-name">Happy Birthday,<br><em>Shravani</em></h1>
+  <div class="hero-divider"></div>
+  <p class="hero-tagline">Today, the whole world celebrates you 🌸</p>
+  <p class="scroll-hint">↓ scroll to explore ↓</p>
+</div>
+
+<section>
+  <p class="section-label">A note from the heart</p>
+  <h2 class="section-title">Dear Shravani,</h2>
+  <div class="letter-card">
+    <div class="letter-body">
+      <p>Where do I even begin? You are one of those rare, irreplaceable people who make the world around them warmer just by being in it.</p>
+      <p>Every laugh we've shared, every moment we've stumbled through together, every late-night conversation — I carry all of it like treasure. You make ordinary days feel worth remembering.</p>
+      <p>On your birthday, I hope you feel exactly how loved you are. Not just by me, but by everyone whose life you've touched. You deserve flowers and cake and every soft, beautiful thing.</p>
+      <p>Here's to you, today and always. 🌷</p>
+    </div>
+    <p class="letter-signature">— With all my love ✨</p>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">Our moments</p>
+  <h2 class="section-title">A gallery of us</h2>
+  <div class="gallery-grid" id="gallery">
+    <div class="photo-slot" onclick="uploadPhoto(this)"><div class="add-icon">🌸</div><div class="add-label">Add a photo</div></div>
+    <div class="photo-slot" onclick="uploadPhoto(this)"><div class="add-icon">🌸</div><div class="add-label">Add a photo</div></div>
+    <div class="photo-slot" onclick="uploadPhoto(this)"><div class="add-icon">🌸</div><div class="add-label">Add a photo</div></div>
+    <div class="photo-slot" onclick="uploadPhoto(this)"><div class="add-icon">🌸</div><div class="add-label">Add a photo</div></div>
+    <div class="photo-slot" onclick="uploadPhoto(this)"><div class="add-icon">🌸</div><div class="add-label">Add a photo</div></div>
+    <div class="photo-slot" onclick="uploadPhoto(this)"><div class="add-icon">🌸</div><div class="add-label">Add a photo</div></div>
+  </div>
+  <p style="font-size:0.78rem; color:var(--text-soft); margin-top:1rem; text-align:center; letter-spacing:0.05em;">Click any tile to add your favourite photo</p>
+</section>
+
+<section>
+  <p class="section-label">Songs for her</p>
+  <h2 class="section-title">A playlist, curated with love</h2>
+  <div class="playlist-card">
+    <ul class="track-list" id="trackList">
+      <li class="track-item" style="flex-direction:column;align-items:flex-start;gap:0.5rem;">
+        <div style="display:flex;align-items:center;gap:1rem;width:100%;">
+          <span class="track-num">01</span>
+          <div class="track-info"><div class="track-name">Bairan</div><div class="track-artist">Banjaare</div></div>
+          <button class="play-btn" onclick="toggleYT(this,'oafxkMv4xnc')">&#9654;</button>
+        </div>
+        <div class="yt-wrapper" style="width:100%;"><iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      </li>
+      <li class="track-item" style="flex-direction:column;align-items:flex-start;gap:0.5rem;">
+        <div style="display:flex;align-items:center;gap:1rem;width:100%;">
+          <span class="track-num">02</span>
+          <div class="track-info"><div class="track-name">Line Without a Hook</div><div class="track-artist">Ricky Montgomery</div></div>
+          <button class="play-btn" onclick="toggleYT(this,'vfnAYipqj1k')">&#9654;</button>
+        </div>
+        <div class="yt-wrapper" style="width:100%;"><iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      </li>
+      <li class="track-item" style="flex-direction:column;align-items:flex-start;gap:0.5rem;">
+        <div style="display:flex;align-items:center;gap:1rem;width:100%;">
+          <span class="track-num">03</span>
+          <div class="track-info"><div class="track-name">Iss Tarah</div><div class="track-artist">Chaar Diwaari ft. Sonu Nigam</div></div>
+          <button class="play-btn" onclick="toggleYT(this,'s4fYA_wkta8')">&#9654;</button>
+        </div>
+        <div class="yt-wrapper" style="width:100%;"><iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      </li>
+      <li class="track-item" style="flex-direction:column;align-items:flex-start;gap:0.5rem;">
+        <div style="display:flex;align-items:center;gap:1rem;width:100%;">
+          <span class="track-num">04</span>
+          <div class="track-info"><div class="track-name">Prem Ki Leela</div><div class="track-artist">Shreya Ghoshal</div></div>
+          <button class="play-btn" onclick="toggleYT(this,'lAsJ_rCgbZE')">&#9654;</button>
+        </div>
+        <div class="yt-wrapper" style="width:100%;"><iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      </li>
+      <li class="track-item" style="flex-direction:column;align-items:flex-start;gap:0.5rem;">
+        <div style="display:flex;align-items:center;gap:1rem;width:100%;">
+          <span class="track-num">05</span>
+          <div class="track-info"><div class="track-name">Shyam Ke Rang Rangayi</div><div class="track-artist">Unreleased</div></div>
+          <button class="play-btn" onclick="toggleYT(this,'whIQRqrkTM0')">&#9654;</button>
+        </div>
+        <div class="yt-wrapper" style="width:100%;"><iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      </li>
+    </ul>
+    <button class="add-track-btn" onclick="addTrack()">+ Add a song</button>
+  </div>
+</section>
+
+<section class="wish-section">
+  <p class="section-label">One last thing</p>
+  <h2 class="section-title">Make a wish ✨</h2>
+  <p class="wish-sub">Close your eyes, think of something beautiful — then write it down. It's just between you and the universe. 🌙</p>
+
+  <div id="wishForm" style="display:flex;flex-direction:column;align-items:center;gap:1rem;width:100%;max-width:480px;margin:0 auto;">
+    <textarea id="wishInput" placeholder="I wish..." rows="4"
+      style="width:100%;border:1.5px solid var(--blush-mid);border-radius:16px;padding:1.2rem 1.5rem;
+      font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--text-dark);
+      background:white;resize:none;outline:none;line-height:1.7;
+      box-shadow:0 4px 20px rgba(155,114,204,0.08);"
+    ></textarea>
+    <button class="wish-btn" onclick="sendWish()">🕯️ Send my wish</button>
+    <p id="wishStatus" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--lavender-deep);opacity:0;transition:opacity 0.6s;min-height:1.5rem;"></p>
+  </div>
+</section>
+
+<footer>Made with love, just for Shravani 🌸</footer>
+
+<input type="file" id="fileInput" accept="image/*" style="display:none">
+
+<script>
+const blushColors = ['#f9d6e3','#f2b8cf','#e8daf5','#c9b2e8','#fce4ef','#eedcfc'];
+const sizes = [10,14,8,12,16,10,6];
+const durations = [7,10,12,8,15,9,11];
+
+function createPetals() {
+  const field = document.getElementById('petalField');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.cssText = `left:${Math.random()*100}%;top:-40px;width:${sizes[i%sizes.length]}px;height:${sizes[i%sizes.length]*1.3}px;background:${blushColors[i%blushColors.length]};animation-duration:${durations[i%durations.length]}s;animation-delay:${Math.random()*12}s;transform:rotate(${Math.random()*360}deg);`;
+    field.appendChild(p);
+  }
+}
+createPetals();
+
+let activeSlot = null;
+const fileInput = document.getElementById('fileInput');
+function uploadPhoto(slot) { activeSlot = slot; fileInput.click(); }
+fileInput.addEventListener('change', () => {
+  if (!fileInput.files[0] || !activeSlot) return;
+  const url = URL.createObjectURL(fileInput.files[0]);
+  let img = activeSlot.querySelector('img');
+  if (!img) { img = document.createElement('img'); activeSlot.appendChild(img); }
+  img.src = url;
+  activeSlot.classList.add('has-photo');
+  fileInput.value = '';
+});
+
+function toggleYT(btn, videoId) {
+  const li = btn.closest('li');
+  const wrapper = li.querySelector('.yt-wrapper');
+  const iframe = wrapper.querySelector('iframe');
+  const isActive = wrapper.classList.contains('active');
+
+  document.querySelectorAll('.yt-wrapper.active').forEach(w => {
+    w.classList.remove('active');
+    w.querySelector('iframe').src = '';
+  });
+  document.querySelectorAll('.play-btn:not(.no-link)').forEach(b => b.textContent = '\u25b6');
+
+  if (!isActive) {
+    wrapper.classList.add('active');
+    iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0&modestbranding=1';
+    btn.textContent = '\u23f8';
+  }
+}
+
+function addTrack() {
+  const name = prompt('Song name?');
+  if (!name) return;
+  const artist = prompt('Artist?') || '';
+  const note = prompt('A little note? (optional)') || '';
+  const list = document.getElementById('trackList');
+  const num = String(list.children.length + 1).padStart(2,'0');
+  const li = document.createElement('li');
+  li.className = 'track-item';
+  li.innerHTML = `<span class="track-num">${num}</span><div class="track-info"><div class="track-name">${name}</div><div class="track-artist">${artist}</div></div><div class="track-note">${note}</div>`;
+  list.appendChild(li);
+}
+
+function sendWish() {
+  const wish = document.getElementById('wishInput').value.trim();
+  const status = document.getElementById('wishStatus');
+  if (!wish) {
+    status.textContent = 'write something first 🌸';
+    status.style.opacity = '1';
+    setTimeout(() => status.style.opacity = '0', 2000);
+    return;
+  }
+  status.textContent = 'Sending your wish to the stars...✨';
+  status.style.opacity = '1';
+
+  emailjs.send('service_kq8q056', 'template_u4w7buv', { wish: wish })
+    .then(() => {
+      status.textContent = 'Your wish has been sent into the universe 🌙🌸';
+      document.getElementById('wishInput').value = '';
+      burst();
+    })
+    .catch(() => {
+      status.textContent = 'Something went wrong, try again 💫';
+    });
+}
+
+const confettiColors = ['#f2b8cf','#c9b2e8','#f9d6e3','#e8daf5','#d4789a','#9b72cc','#fce4ef'];
+function burst() {
+  const container = document.getElementById('confetti');
+  container.innerHTML = '';
+  for (let i = 0; i < 60; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetto';
+    const x = 20 + Math.random()*60;
+    const tx = (Math.random()-0.5)*400;
+    el.style.cssText = `left:${x}%;top:30%;background:${confettiColors[i%confettiColors.length]};--tx:${tx}px;animation-delay:${Math.random()*0.4}s;transform:rotate(${Math.random()*360}deg);border-radius:${Math.random()>0.5?'50%':'2px'};`;
+    container.appendChild(el);
+  }
+  setTimeout(() => container.innerHTML = '', 3500);
+}
+}
+
+}
+</script>
+<script>
+  emailjs.init('yMNN8dYBTUgvKYuwV');
+</script>
+</body>
+</html>
